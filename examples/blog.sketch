@@ -1,0 +1,54 @@
+// ── Blog API ────────────────────────────────────────────────────────────────
+// A complete blog platform with users, posts, and comments.
+
+User {
+  id: uuid
+  name: string
+  email: email
+  username: string
+  avatar: url
+  role: "admin" | "author" | "reader"
+  bio: string?
+  createdAt: datetime
+}
+
+Post {
+  id: uuid
+  title: string(10..120)
+  slug: string
+  body: text
+  author: -> User
+  tags: [string]
+  published: boolean
+  createdAt: datetime
+}
+
+Comment {
+  id: uuid
+  body: text
+  author: -> User
+  post: -> Post
+  createdAt: datetime
+}
+
+// ── User endpoints ──────────────────────────────────────────────────────────
+
+GET    /users          -> [User]
+GET    /users/:id      -> User
+POST   /users          <- User -> User
+PUT    /users/:id      <- User -> User
+DELETE /users/:id      -> void
+
+// ── Post endpoints ──────────────────────────────────────────────────────────
+
+GET    /posts          -> [Post]  ?author=&tag=&published=&limit=&offset=
+GET    /posts/:id      -> Post
+POST   /posts          <- Post -> Post
+PUT    /posts/:id      <- Post -> Post
+DELETE /posts/:id      -> void
+
+// ── Comment endpoints ───────────────────────────────────────────────────────
+
+GET    /comments       -> [Comment]  ?post=&author=&limit=&offset=
+POST   /comments       <- Comment -> Comment
+DELETE /comments/:id   -> void

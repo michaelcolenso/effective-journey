@@ -1,0 +1,57 @@
+// ── E-Commerce API ──────────────────────────────────────────────────────────
+// Product catalog with categories, reviews, and orders.
+
+Category {
+  id: uuid
+  name: string
+  slug: string
+  description: string?
+}
+
+Product {
+  id: uuid
+  name: string
+  slug: string
+  description: text
+  price: number
+  category: -> Category
+  tags: [string]
+  image: url
+  inStock: boolean
+  createdAt: datetime
+}
+
+Review {
+  id: uuid
+  rating: integer
+  body: text
+  author: string
+  product: -> Product
+  createdAt: datetime
+}
+
+Order {
+  id: uuid
+  status: "pending" | "confirmed" | "shipped" | "delivered" | "cancelled"
+  total: number
+  customerEmail: email
+  createdAt: datetime
+}
+
+GET    /categories          -> [Category]
+GET    /categories/:id      -> Category
+POST   /categories          <- Category -> Category
+
+GET    /products            -> [Product]  ?category=&inStock=&tag=&limit=&offset=
+GET    /products/:id        -> Product
+POST   /products            <- Product -> Product
+PUT    /products/:id        <- Product -> Product
+DELETE /products/:id        -> void
+
+GET    /reviews             -> [Review]  ?product=&limit=&offset=
+POST   /reviews             <- Review -> Review
+
+GET    /orders              -> [Order]  ?status=&limit=&offset=
+GET    /orders/:id          -> Order
+POST   /orders              <- Order -> Order
+PATCH  /orders/:id          <- Order -> Order

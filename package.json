@@ -1,0 +1,37 @@
+{
+  "name": "sketch-api",
+  "version": "0.1.0",
+  "description": "Rapid API prototyping from a concise DSL — define models and endpoints, get a running mock server, TypeScript types, and OpenAPI specs instantly.",
+  "main": "dist/cli.js",
+  "bin": {
+    "sketch": "./bin/sketch.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "sketch": "node dist/cli.js"
+  },
+  "keywords": [
+    "api",
+    "mock",
+    "prototyping",
+    "openapi",
+    "typescript",
+    "dsl",
+    "mock-server",
+    "code-generation"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
